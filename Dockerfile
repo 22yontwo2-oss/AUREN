@@ -43,7 +43,6 @@ ENV PYTHONUNBUFFERED=1 \
 COPY engine ./engine
 COPY data ./data
 COPY backend/ ./backend/
-COPY frontend/ ./frontend/
 
 # Create non-root user
 RUN useradd -m -u 1000 appuser && \
