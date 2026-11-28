@@ -59,3 +59,45 @@ class WalletRequest(BaseModel):
         default=None,
         description="Optional Base RPC node URL. Defaults to public Base RPC or BASE_RPC_URL environment variable.",
     )
+<<<<<<< HEAD
+=======
+
+
+class AttestEncodeRequest(BaseModel):
+    score: int = Field(..., ge=0, le=100, description="Deterministic risk score (0-100)")
+    level: str = Field(..., description="Risk level (Low, Medium, High)")
+    top_asset: str = Field(..., description="Top portfolio holding ticker")
+    portfolio_name: str = Field(default="Base Portfolio", description="Portfolio name")
+    builder_code: str = Field(
+        default="bc_auren",
+        description="Base Builder Code (bc_...) for ERC-8021 calldata attribution",
+    )
+
+
+class AttestDecodeRequest(BaseModel):
+    calldata: str = Field(..., description="Hex transaction calldata (0x...) from Base Mainnet")
+
+
+class RebalanceRequest(BaseModel):
+    weights: Dict[str, float] = Field(
+        ...,
+        description="Current portfolio weights (e.g. {'NVDA': 60, 'ETH-USD': 40})",
+        json_schema_extra={"example": {"NVDA": 60.0, "ETH-USD": 40.0}},
+    )
+    portfolio_value: float = Field(
+        default=100000.0,
+        gt=0,
+        description="Total portfolio value in USD for sizing o1 Exchange rebalance orders",
+    )
+    period: str = Field(
+        default="2y",
+        pattern=PERIOD_PATTERN,
+        description="Lookback period for risk calculation",
+    )
+    builder_code: str = Field(
+        default="bc_auren",
+        description="Base Builder Code (bc_...) for ERC-8021 calldata attribution",
+    )
+
+
+>>>>>>> origin/feat/base-mainnet-b20-o1

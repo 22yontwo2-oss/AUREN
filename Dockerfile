@@ -44,6 +44,10 @@ ENV PYTHONUNBUFFERED=1 \
 COPY engine ./engine
 COPY data ./data
 COPY backend/ ./backend/
+<<<<<<< HEAD
+=======
+COPY frontend/ ./frontend/
+>>>>>>> origin/feat/base-mainnet-b20-o1
 
 # Create non-root user for security best practices
 RUN useradd -m -u 1000 appuser && \
@@ -55,7 +59,11 @@ EXPOSE 8000
 
 # Docker/Render local healthcheck probe (reads dynamically assigned $PORT)
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+<<<<<<< HEAD
     CMD sh -c "curl -f https://auren-api-8yrq.onrender.com/healthz || exit 1"
+=======
+    CMD sh -c "curl -f http://127.0.0.1:${PORT:-8000}/healthz || exit 1"
+>>>>>>> origin/feat/base-mainnet-b20-o1
 
 # Launch Uvicorn on the port Render assigns ($PORT).
 #  - exec: uvicorn becomes PID 1 so Render's SIGTERM triggers a clean shutdown

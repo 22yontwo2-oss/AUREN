@@ -12,9 +12,12 @@ export interface WalletState {
 }
 
 interface EthereumProvider {
+<<<<<<< HEAD
   isRabby?: boolean;
   isMetaMask?: boolean;
   providers?: EthereumProvider[];
+=======
+>>>>>>> origin/feat/base-mainnet-b20-o1
   request<T = unknown>(args: { method: string; params?: unknown }): Promise<T>;
   on?(event: "accountsChanged", listener: (accounts: string[]) => void): void;
   on?(event: "chainChanged", listener: (chainId: string) => void): void;
@@ -25,12 +28,16 @@ interface EthereumProvider {
 declare global {
   interface Window {
     ethereum?: EthereumProvider;
+<<<<<<< HEAD
     rabby?: EthereumProvider;
+=======
+>>>>>>> origin/feat/base-mainnet-b20-o1
   }
 }
 
 const BASE_CHAIN_ID = "0x2105";
 
+<<<<<<< HEAD
 const getProvider = (): EthereumProvider | undefined => {
   if (typeof window === "undefined") return undefined;
   // If Rabby is installed specifically on window.rabby
@@ -43,6 +50,10 @@ const getProvider = (): EthereumProvider | undefined => {
   }
   return window.ethereum;
 };
+=======
+const getProvider = (): EthereumProvider | undefined =>
+  typeof window === "undefined" ? undefined : window.ethereum;
+>>>>>>> origin/feat/base-mainnet-b20-o1
 
 function providerErrorCode(error: unknown): number | undefined {
   if (typeof error === "object" && error !== null && "code" in error) {
@@ -112,7 +123,11 @@ export function useWallet() {
     const eth = getProvider();
     if (!eth) {
       setError(
+<<<<<<< HEAD
         "No Web3 wallet detected. Please install Rabby, MetaMask, or Coinbase Wallet, or paste your address manually."
+=======
+        "No Web3 wallet detected. Please install MetaMask or Coinbase Wallet, or paste your address manually."
+>>>>>>> origin/feat/base-mainnet-b20-o1
       );
       return null;
     }

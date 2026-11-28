@@ -13,13 +13,20 @@ export function Hero() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           {/* Left Column: Value Proposition */}
           <div className="max-w-2xl">
+<<<<<<< HEAD
             <div className="inline-flex items-center gap-2 rounded-full border border-line bg-secondary px-3 py-1 font-mono text-[0.65rem] font-medium tracking-wider text-gold">
               <span className="h-1.5 w-1.5 rounded-full bg-gold" />
               INSTITUTIONAL RISK ANALYTICS
+=======
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-secondary px-3.5 py-1 font-mono text-[0.65rem] font-semibold tracking-[0.16em] text-gold shadow-[0_0_24px_rgba(214,181,109,0.12)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse" />
+              INSTITUTIONAL RISK INFRASTRUCTURE · BASE MAINNET (8453)
+>>>>>>> origin/feat/base-mainnet-b20-o1
             </div>
 
             <h1
               id="hero-heading"
+<<<<<<< HEAD
               className="mt-6 font-sans text-4xl font-bold tracking-tight text-primary sm:text-5xl lg:text-6xl"
             >
               Precision risk intelligence for modern portfolios.
@@ -27,20 +34,38 @@ export function Hero() {
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
               Institutional-grade risk decomposition, correlation modeling, and deterministic stress testing for equities, digital assets, and multi-asset funds.
+=======
+              className="mt-6 font-sans text-4xl font-bold tracking-tight text-primary sm:text-5xl lg:text-[3.65rem] lg:leading-[1.06]"
+            >
+              Deterministic risk intelligence for tokenized equities &amp; on-chain capital.
+            </h1>
+
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+              Audited Herfindahl-Hirschman concentration decomposition, pairwise correlation clustering, and macro shock stress testing across Coinbase B20 tokenized stocks and Base DeFi—paired with ERC-8021 on-chain proofs and o1 Exchange execution routing.
+>>>>>>> origin/feat/base-mainnet-b20-o1
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <ButtonLink href="/dashboard" className="px-5 py-2.5 text-xs font-semibold">
+<<<<<<< HEAD
                 Launch Workstation
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </ButtonLink>
               <ButtonLink href="/dashboard?tab=docs" variant="secondary" className="px-5 py-2.5 text-xs">
                 Methodology &amp; API Docs
+=======
+                Launch Risk Workstation
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </ButtonLink>
+              <ButtonLink href="/dashboard?tab=docs" variant="secondary" className="px-5 py-2.5 text-xs">
+                Audited Math &amp; B20 Spec
+>>>>>>> origin/feat/base-mainnet-b20-o1
               </ButtonLink>
             </div>
 
             <div className="mt-12 grid grid-cols-3 gap-6 border-t border-line pt-8">
               <div>
+<<<<<<< HEAD
                 <p className="font-mono text-xs font-semibold text-gold">DETERMINISTIC</p>
                 <p className="mt-1 text-xs text-muted">Audited, transparent math</p>
               </div>
@@ -51,6 +76,18 @@ export function Hero() {
               <div>
                 <p className="font-mono text-xs font-semibold text-gold">REAL-TIME</p>
                 <p className="mt-1 text-xs text-muted">Instant shock simulation</p>
+=======
+                <p className="font-mono text-xs font-semibold tracking-wider text-gold">ZERO HALLUCINATION</p>
+                <p className="mt-1 text-xs text-muted">100% deterministic math engine</p>
+              </div>
+              <div>
+                <p className="font-mono text-xs font-semibold tracking-wider text-gold">BASE B20 &amp; DEFI</p>
+                <p className="mt-1 text-xs text-muted">8-decimal RWA &amp; multi-asset sync</p>
+              </div>
+              <div>
+                <p className="font-mono text-xs font-semibold tracking-wider text-gold">ERC-8021 + o1 DESK</p>
+                <p className="mt-1 text-xs text-muted">On-chain proof &amp; MEV-safe rebalance</p>
+>>>>>>> origin/feat/base-mainnet-b20-o1
               </div>
             </div>
           </div>

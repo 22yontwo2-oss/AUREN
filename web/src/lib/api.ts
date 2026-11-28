@@ -11,10 +11,17 @@ const getApiBase = (): string => {
     const saved = localStorage.getItem("auren_api_url");
     if (saved) return saved.replace(/\/+$/, "");
     if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
+<<<<<<< HEAD
       return "http://127.0.0.1:8000";
     }
   }
   return process.env.NEXT_PUBLIC_API_URL || "https://auren-api-8yrq.onrender.com";
+=======
+      return process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8080";
+    }
+  }
+  return process.env.NEXT_PUBLIC_API_URL || "https://mainnet-api-62qs.onrender.com";
+>>>>>>> origin/feat/base-mainnet-b20-o1
 };
 
 async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {

@@ -1,5 +1,6 @@
 import { RiskAnalysis } from "./types";
 
+<<<<<<< HEAD
 export const EMPTY_PORTFOLIO_ANALYSIS: RiskAnalysis = {
   score: 0,
   level: "Low",
@@ -42,6 +43,8 @@ export const EMPTY_PORTFOLIO_ANALYSIS: RiskAnalysis = {
   disclaimer: "No assets found in connected wallet. Add stocks/crypto or load a preset.",
 };
 
+=======
+>>>>>>> origin/feat/base-mainnet-b20-o1
 export const BASE_PORTFOLIO_ANALYSIS: RiskAnalysis = {
   score: 64,
   level: "Medium",
@@ -117,3 +120,49 @@ export const BASE_PORTFOLIO_ANALYSIS: RiskAnalysis = {
   },
   disclaimer: "Analytics only, not investment advice. Past data does not predict the future.",
 };
+<<<<<<< HEAD
+=======
+
+export const EMPTY_PORTFOLIO_ANALYSIS: RiskAnalysis = {
+  score: 0,
+  level: "Low",
+  normalized_weights: {},
+  reasons: [
+    "No supported assets or tokenized stocks detected in connected wallet.",
+    "Add supported Base tokens or tokenized equities (e.g., NVDA, AAPL, cbBTC, ETH, USDC) to view institutional risk analytics.",
+  ],
+  hits: [],
+  dates: [],
+  price_series: {
+    Portfolio: [],
+    SPY: [],
+  },
+  drawdown_series: [],
+  correlation_matrix: {
+    columns: [],
+    data: [],
+  },
+  concentration: {
+    top_asset: "None",
+    top_weight: 0,
+    top3_weight: 0,
+    hhi: 0,
+    effective_assets: 0,
+  },
+  volatility: 0,
+  max_drawdown: 0,
+  sector_exposure: {},
+  correlated_pairs: [],
+  stress: {
+    "Broad Selloff": 0,
+    "Tech Crash": 0,
+    "Crypto Winter": 0,
+    "Rates Shock": 0,
+  },
+  worst_historical_periods: {
+    worst_day: 0,
+    worst_month: 0,
+  },
+  disclaimer: "Wallet empty. Please deposit or bridge supported assets to analyze risk.",
+};
+>>>>>>> origin/feat/base-mainnet-b20-o1

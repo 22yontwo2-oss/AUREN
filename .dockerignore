@@ -29,7 +29,10 @@ app.py
 scripts/
 conftest.py
 web/
+<<<<<<< HEAD
 frontend/
+=======
+>>>>>>> origin/feat/base-mainnet-b20-o1
 
 # Tests & Docs
 tests/

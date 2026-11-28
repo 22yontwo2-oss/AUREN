@@ -1,21 +1,45 @@
+<<<<<<< HEAD
 from fastapi import APIRouter
 from engine.universe import GROUPS, SECTORS
 from engine.score import RULE_TABLE
+=======
+import pathlib
+from fastapi import APIRouter, HTTPException, Query
+from fastapi.responses import HTMLResponse
+from engine.universe import GROUPS, SECTORS
+from engine.score import RULE_TABLE
+from engine.wallet import encode_risk_attestation_calldata, decode_erc8021_calldata
+from engine.o1_exchange import fetch_o1_alpha_tokens
+>>>>>>> origin/feat/base-mainnet-b20-o1
 from backend.app.core.config import settings
 from backend.app.schemas import (
     PortfolioRequest,
     LiquidityRequest,
     AIReportRequest,
     WalletRequest,
+<<<<<<< HEAD
+=======
+    AttestEncodeRequest,
+    AttestDecodeRequest,
+    RebalanceRequest,
+>>>>>>> origin/feat/base-mainnet-b20-o1
 )
 from backend.app.services.analytics import (
     compute_portfolio_risk,
     compute_portfolio_liquidity,
     inspect_wallet_address,
     generate_report_narrative,
+<<<<<<< HEAD
 )
 
 router = APIRouter()
+=======
+    compute_o1_rebalance,
+)
+
+router = APIRouter()
+FRONTEND_HTML_PATH = pathlib.Path(__file__).resolve().parents[4] / "frontend" / "index.html"
+>>>>>>> origin/feat/base-mainnet-b20-o1
 
 
 @router.get("/healthz", tags=["Health & Info"])
@@ -71,3 +95,52 @@ def generate_ai_report(payload: AIReportRequest):
 def get_rules():
     """Return risk penalty scoring table and thresholds."""
     return {"rules": RULE_TABLE}
+<<<<<<< HEAD
+=======
+
+
+@router.post("/attest/encode", tags=["Base Mainnet Attestation"])
+def encode_onchain_attestation(payload: AttestEncodeRequest):
+    """Encode a deterministic portfolio risk audit into Base Mainnet calldata with ERC-8021 Builder Code suffix."""
+    return encode_risk_attestation_calldata(
+        score=payload.score,
+        level=payload.level,
+        top_asset=payload.top_asset,
+        portfolio_name=payload.portfolio_name,
+        builder_code=payload.builder_code,
+    )
+
+
+@router.post("/attest/decode", tags=["Base Mainnet Attestation"])
+def decode_onchain_attestation(payload: AttestDecodeRequest):
+    """Decode Base Mainnet transaction calldata to verify AUREN audit proof and ERC-8021 Builder Code."""
+    return decode_erc8021_calldata(payload.calldata)
+
+
+@router.get("/o1/alpha-tokens", tags=["o1 Exchange Integration"])
+def get_o1_alpha_tokens(networkId: int = Query(default=8453, description="EVM Network ID (8453 for Base Mainnet)")):
+    """Fetch ranked o1 Alpha token contract addresses on Base Mainnet (networkId=8453) enriched with B20 metadata."""
+    if networkId <= 0:
+        raise HTTPException(status_code=400, detail="networkId must be a positive integer")
+    return fetch_o1_alpha_tokens(network_id=networkId)
+
+
+@router.post("/rebalance", tags=["o1 Exchange Integration"])
+def compute_rebalance_orders(payload: RebalanceRequest):
+    """Deterministically compute Risk-to-Rebalance trade legs and o1 Exchange Trading API (/api/v2/order) payloads."""
+    return compute_o1_rebalance(
+        weights=payload.weights,
+        portfolio_value=payload.portfolio_value,
+        period=payload.period,
+        builder_code=payload.builder_code,
+    )
+
+
+@router.get("/attest", response_class=HTMLResponse, tags=["Base Mainnet Attestation"])
+@router.get("/dashboard", response_class=HTMLResponse, tags=["Base Mainnet Attestation"])
+def live_base_mainnet_workstation():
+    """Serve the full Institutional AUREN Workstation & Base Mainnet ERC-8021 Attestation UI."""
+    if FRONTEND_HTML_PATH.is_file():
+        return FRONTEND_HTML_PATH.read_text(encoding="utf-8")
+    return "<h1>AUREN Workstation Not Found</h1>"
+>>>>>>> origin/feat/base-mainnet-b20-o1

@@ -15,7 +15,11 @@ services:
       - BASE_RPC_URL=${BASE_RPC_URL:-https://mainnet.base.org}
     restart: unless-stopped
     healthcheck:
+<<<<<<< HEAD
       test: ["CMD", "curl", "-f", "https://auren-api-8yrq.onrender.com/healthz"]
+=======
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/healthz"]
+>>>>>>> origin/feat/base-mainnet-b20-o1
       interval: 30s
       timeout: 5s
       retries: 3
