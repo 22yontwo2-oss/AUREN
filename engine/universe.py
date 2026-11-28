@@ -115,11 +115,8 @@ SECTORS: Dict[str, str] = {
     "DOGE-USD": "Crypto",
     "LINK-USD": "Crypto",
     "SUI-USD": "Crypto",
-<<<<<<< HEAD
-=======
     "AERO-USD": "Base DeFi",
     "VIRTUAL-USD": "Base AI & Agents",
->>>>>>> origin/feat/base-mainnet-b20-o1
     "COIN": "Crypto Exchange",
     "MSTR": "Bitcoin Treasury",
     "USDC": "Stablecoin",
@@ -165,11 +162,7 @@ _GROUP_MEMBERS: Dict[str, List[str]] = {
     ],
     "Crypto": [
         "ETH-USD", "BTC-USD", "SOL-USD", "AVAX-USD", "DOGE-USD",
-<<<<<<< HEAD
-        "LINK-USD", "SUI-USD", "COIN", "MSTR"
-=======
         "LINK-USD", "SUI-USD", "AERO-USD", "VIRTUAL-USD", "COIN", "MSTR"
->>>>>>> origin/feat/base-mainnet-b20-o1
     ],
     "Cash & Stablecoins": [
         "USDC"
@@ -194,11 +187,7 @@ def classify_and_register_ticker(ticker: str) -> Tuple[str, str]:
     sector = "General Equities"
     group = "General Equities"
 
-<<<<<<< HEAD
-    if t.endswith("-USD") or t in {"BTC", "ETH", "SOL", "DOGE", "AVAX", "CBBTC"}:
-=======
     if t.endswith("-USD") or t in {"BTC", "ETH", "WETH", "SOL", "DOGE", "AVAX", "CBBTC", "AERO", "VIRTUAL"}:
->>>>>>> origin/feat/base-mainnet-b20-o1
         sector = "Crypto"
         group = "Crypto"
     elif t in {"USDC", "USDT", "DAI", "USD", "BUSD"}:

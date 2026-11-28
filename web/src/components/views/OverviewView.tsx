@@ -4,20 +4,14 @@ import { useState } from "react";
 import {
   ArrowUpRight,
   Calculator,
-<<<<<<< HEAD
-=======
   RefreshCw,
   Share2,
->>>>>>> origin/feat/base-mainnet-b20-o1
   ShieldAlert,
   TrendingDown,
   BarChart3,
   Layers,
   Activity,
-<<<<<<< HEAD
-=======
   Zap,
->>>>>>> origin/feat/base-mainnet-b20-o1
 } from "lucide-react";
 import { formatNumber, formatPercent, formatSignedPercent } from "@/lib/format";
 import { cn } from "@/lib/cn";
@@ -27,12 +21,9 @@ import { Button } from "@/components/ui/Button";
 import { RiskBadge } from "@/components/ui/RiskBadge";
 import { Panel, PanelHeader } from "@/components/ui/Panel";
 import { NumbersUsedDrawer } from "@/components/drawer/NumbersUsedDrawer";
-<<<<<<< HEAD
-=======
 import { O1RebalanceModal } from "@/components/modals/O1RebalanceModal";
 import { OnchainAttestModal } from "@/components/modals/OnchainAttestModal";
 import { ShareScorecardModal } from "@/components/modals/ShareScorecardModal";
->>>>>>> origin/feat/base-mainnet-b20-o1
 import { HistoricalCharts } from "@/components/dashboard/charts/HistoricalCharts";
 import { RiskGauge } from "@/components/dashboard/charts/RiskGauge";
 import { Treemap } from "@/components/dashboard/charts/Treemap";
@@ -53,12 +44,9 @@ export function OverviewView({
   onNavigateTab,
 }: OverviewViewProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
-<<<<<<< HEAD
-=======
   const [shareOpen, setShareOpen] = useState(false);
   const [attestOpen, setAttestOpen] = useState(false);
   const [o1Open, setO1Open] = useState(false);
->>>>>>> origin/feat/base-mainnet-b20-o1
   const rankedHits = [...data.hits].sort((a, b) => b[0] - a[0]);
   const worstStress = Object.entries(data.stress).sort((a, b) => a[1] - b[1])[0];
   const worstDrawdown = Math.min(...(data.drawdown_series.length ? data.drawdown_series : [0]));
@@ -66,15 +54,9 @@ export function OverviewView({
   return (
     <div className="space-y-6">
       {/* Header bar */}
-<<<<<<< HEAD
-      <div className="flex flex-col gap-4 rounded-xl border border-line bg-secondary p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="min-w-0">
-          <div className="flex items-center gap-3">
-=======
       <div className="flex flex-col gap-4 rounded-xl border border-line bg-secondary p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
->>>>>>> origin/feat/base-mainnet-b20-o1
             <h1 className="font-sans text-xl font-bold tracking-tight text-primary sm:text-2xl">
               {portfolioName}
             </h1>
@@ -85,12 +67,6 @@ export function OverviewView({
           </p>
         </div>
 
-<<<<<<< HEAD
-        <div className="flex items-center gap-2 shrink-0">
-          <Button variant="secondary" onClick={() => setDrawerOpen(true)} className="text-xs">
-            <Calculator aria-hidden="true" className="h-3.5 w-3.5 text-gold mr-1" />
-            Formula &amp; Audit Trail
-=======
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <Button variant="primary" size="sm" onClick={() => setAttestOpen(true)}>
             <Zap aria-hidden="true" className="h-3.5 w-3.5 mr-1 shrink-0" />
@@ -107,17 +83,10 @@ export function OverviewView({
           <Button variant="secondary" size="sm" onClick={() => setDrawerOpen(true)}>
             <Calculator aria-hidden="true" className="h-3.5 w-3.5 text-gold mr-1 shrink-0" />
             <span>Formula &amp; Audit Trail</span>
->>>>>>> origin/feat/base-mainnet-b20-o1
           </Button>
         </div>
       </div>
 
-<<<<<<< HEAD
-      {status === "stale" && error && (
-        <div className="rounded-lg border border-negative/40 bg-negative/10 px-4 py-3 text-xs leading-relaxed text-negative">
-          <span className="font-semibold uppercase tracking-wider">Engine Notice: </span>
-          {error}
-=======
       {/* Engine or Empty Wallet Notice */}
       {error && (
         <div className={cn(
@@ -140,7 +109,6 @@ export function OverviewView({
               Custom Portfolio
             </button>
           )}
->>>>>>> origin/feat/base-mainnet-b20-o1
         </div>
       )}
 
@@ -388,8 +356,6 @@ export function OverviewView({
         onClose={() => setDrawerOpen(false)}
         data={data}
       />
-<<<<<<< HEAD
-=======
       <ShareScorecardModal
         isOpen={shareOpen}
         onClose={() => setShareOpen(false)}
@@ -408,7 +374,6 @@ export function OverviewView({
         data={data}
         portfolioName={portfolioName}
       />
->>>>>>> origin/feat/base-mainnet-b20-o1
     </div>
   );
 }

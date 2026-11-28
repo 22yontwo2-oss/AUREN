@@ -1,8 +1,3 @@
-<<<<<<< HEAD
-from fastapi import APIRouter
-from engine.universe import GROUPS, SECTORS
-from engine.score import RULE_TABLE
-=======
 import pathlib
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import HTMLResponse
@@ -10,36 +5,26 @@ from engine.universe import GROUPS, SECTORS
 from engine.score import RULE_TABLE
 from engine.wallet import encode_risk_attestation_calldata, decode_erc8021_calldata
 from engine.o1_exchange import fetch_o1_alpha_tokens
->>>>>>> origin/feat/base-mainnet-b20-o1
 from backend.app.core.config import settings
 from backend.app.schemas import (
     PortfolioRequest,
     LiquidityRequest,
     AIReportRequest,
     WalletRequest,
-<<<<<<< HEAD
-=======
     AttestEncodeRequest,
     AttestDecodeRequest,
     RebalanceRequest,
->>>>>>> origin/feat/base-mainnet-b20-o1
 )
 from backend.app.services.analytics import (
     compute_portfolio_risk,
     compute_portfolio_liquidity,
     inspect_wallet_address,
     generate_report_narrative,
-<<<<<<< HEAD
-)
-
-router = APIRouter()
-=======
     compute_o1_rebalance,
 )
 
 router = APIRouter()
 FRONTEND_HTML_PATH = pathlib.Path(__file__).resolve().parents[4] / "frontend" / "index.html"
->>>>>>> origin/feat/base-mainnet-b20-o1
 
 
 @router.get("/healthz", tags=["Health & Info"])
@@ -95,8 +80,6 @@ def generate_ai_report(payload: AIReportRequest):
 def get_rules():
     """Return risk penalty scoring table and thresholds."""
     return {"rules": RULE_TABLE}
-<<<<<<< HEAD
-=======
 
 
 @router.post("/attest/encode", tags=["Base Mainnet Attestation"])
@@ -143,4 +126,4 @@ def live_base_mainnet_workstation():
     if FRONTEND_HTML_PATH.is_file():
         return FRONTEND_HTML_PATH.read_text(encoding="utf-8")
     return "<h1>AUREN Workstation Not Found</h1>"
->>>>>>> origin/feat/base-mainnet-b20-o1
+

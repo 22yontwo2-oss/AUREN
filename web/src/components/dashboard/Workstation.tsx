@@ -16,11 +16,8 @@ import { SlidesView } from "@/components/views/SlidesView";
 import { DocsProofView } from "@/components/views/DocsProofView";
 import { PortfolioBuilderModal } from "@/components/modals/PortfolioBuilderModal";
 import { WalletConnectModal } from "@/components/modals/WalletConnectModal";
-<<<<<<< HEAD
-=======
 import { OnchainAttestModal } from "@/components/modals/OnchainAttestModal";
 import { ShareScorecardModal } from "@/components/modals/ShareScorecardModal";
->>>>>>> origin/feat/base-mainnet-b20-o1
 import { NavigationProvider } from "@/lib/navigationContext";
 import type { NavItemKey } from "@/lib/navigationTypes";
 import {
@@ -89,11 +86,8 @@ export function Workstation({
   const [error, setError] = useState<string | null>(null);
   const [builderOpen, setBuilderOpen] = useState(openBuilder);
   const [walletOpen, setWalletOpen] = useState(false);
-<<<<<<< HEAD
-=======
   const [attestOpen, setAttestOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
->>>>>>> origin/feat/base-mainnet-b20-o1
   const [simulation, setSimulation] = useState<SimulationComparison | null>(null);
 
   const wallet = useWallet();
@@ -160,15 +154,6 @@ export function Workstation({
       setError(null);
       setSimulation(null);
 
-<<<<<<< HEAD
-      // If wallet has no holdings, load empty statistics and instruct user to add stocks
-      if (!weights || Object.keys(weights).length === 0) {
-        setData(EMPTY_PORTFOLIO_ANALYSIS);
-        setDataStatus("live");
-        setError("Wallet connected. No supported stocks or crypto detected in this wallet. Please add stocks/crypto to your wallet or choose a preset.");
-        selectTab("overview");
-        setLoading(false);
-=======
       // Handle empty wallet scenario: keep all statistics empty and display prompt
       if (!weights || Object.keys(weights).length === 0) {
         setData(EMPTY_PORTFOLIO_ANALYSIS);
@@ -176,7 +161,6 @@ export function Workstation({
         setLoading(false);
         setError("Wallet connected. No supported stocks or crypto detected in this wallet. Please add stocks/crypto to your wallet or choose a preset.");
         selectTab("overview");
->>>>>>> origin/feat/base-mainnet-b20-o1
         return;
       }
 
@@ -253,11 +237,8 @@ export function Workstation({
         onNewPortfolio={() => setBuilderOpen(true)}
         onOpenWallet={() => setWalletOpen(true)}
         onOpenBuilder={() => setBuilderOpen(true)}
-<<<<<<< HEAD
-=======
         onOpenAttest={() => setAttestOpen(true)}
         onOpenShare={() => setShareOpen(true)}
->>>>>>> origin/feat/base-mainnet-b20-o1
         onApplyPreset={handleApplyPortfolio}
         onDismissError={() => setError(null)}
       >
@@ -324,8 +305,6 @@ export function Workstation({
         onSelectPortfolio={handleApplyPortfolio}
         hasProvider={wallet.hasProvider}
       />
-<<<<<<< HEAD
-=======
       <OnchainAttestModal
         isOpen={attestOpen}
         onClose={() => setAttestOpen(false)}
@@ -338,7 +317,6 @@ export function Workstation({
         data={data}
         portfolioName={portfolioName}
       />
->>>>>>> origin/feat/base-mainnet-b20-o1
     </NavigationProvider>
   );
 }

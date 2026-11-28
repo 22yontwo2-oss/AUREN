@@ -11,11 +11,8 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 import pandas as pd
 import requests
 
-<<<<<<< HEAD
-=======
 from engine.data import get_latest_prices
 
->>>>>>> origin/feat/base-mainnet-b20-o1
 logger = logging.getLogger("auren-wallet")
 
 API_URL = "https://api.coinbase.com/v1/tokenized-stocks"
@@ -28,10 +25,7 @@ FALLBACK_BASE_RPCS = [
     "https://base.llamarpc.com",
     "https://base-rpc.publicnode.com",
     "https://1rpc.io/base",
-<<<<<<< HEAD
-=======
     "https://developer-access-mainnet.base.org",
->>>>>>> origin/feat/base-mainnet-b20-o1
     "https://mainnet.base.org",
 ]
 BASE_RPC = PRIMARY_BASE_RPC
@@ -39,22 +33,14 @@ BASE_RPC = PRIMARY_BASE_RPC
 BALANCE_OF = "0x70a08231"  # ERC-20 balanceOf(address)
 ADDRESS_RE = re.compile(r"^0x[0-9a-fA-F]{40}$")
 
-<<<<<<< HEAD
-# Notable native Base assets
-=======
 # Notable native Base ecosystem assets
->>>>>>> origin/feat/base-mainnet-b20-o1
 KNOWN_BASE_TOKENS = [
     {
         "symbol": "cbBTC",
         "ticker": "BTC-USD",
         "contract_address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
         "decimals": 8,
-<<<<<<< HEAD
-        "nav_price": 95000.0,
-=======
         "nav_price": 65000.0,
->>>>>>> origin/feat/base-mainnet-b20-o1
         "multiplier": 1.0,
     },
     {
@@ -65,8 +51,6 @@ KNOWN_BASE_TOKENS = [
         "nav_price": 1.0,
         "multiplier": 1.0,
     },
-<<<<<<< HEAD
-=======
     {
         "symbol": "WETH",
         "ticker": "ETH-USD",
@@ -91,7 +75,6 @@ KNOWN_BASE_TOKENS = [
         "nav_price": 2.85,
         "multiplier": 1.0,
     },
->>>>>>> origin/feat/base-mainnet-b20-o1
 ]
 
 
@@ -232,14 +215,10 @@ def token_balances(
                     raw = int(result, 16)
                     if raw > 0:
                         t = part[item["id"]]
-<<<<<<< HEAD
-                        out[t["contract_address"].lower()] = raw / 10 ** int(t.get("decimals", 18))
-=======
                         addr_lower = str(t["contract_address"]).lower()
                         default_dec = 8 if addr_lower.startswith("0xb20") else 18
                         decimals = int(t.get("decimals", default_dec))
                         out[addr_lower] = raw / (10 ** decimals)
->>>>>>> origin/feat/base-mainnet-b20-o1
                 except Exception:
                     pass
     return out
@@ -248,11 +227,7 @@ def token_balances(
 def wallet_holdings(
     wallet: str, supported: Set[str], rpc_url: Optional[str] = None
 ) -> Dict[str, Any]:
-<<<<<<< HEAD
-    """Inspect Base address for tokenized stocks, cbBTC, USDC, and native ETH."""
-=======
     """Inspect Base address for B20 tokenized stocks, cbBTC, USDC, WETH, AERO, VIRTUAL, and native ETH."""
->>>>>>> origin/feat/base-mainnet-b20-o1
     rpc_pool = [rpc_url] + FALLBACK_BASE_RPCS if rpc_url else FALLBACK_BASE_RPCS
     tokens = list_tokenized_stocks()
 
@@ -261,8 +236,6 @@ def wallet_holdings(
     balances = token_balances(wallet, all_tokens_to_check, rpc_url=rpc_pool[0])
 
     by_addr = {t["contract_address"].lower(): t for t in all_tokens_to_check}
-<<<<<<< HEAD
-=======
 
     # Gather needed tickers to resolve dynamic prices from the pricing engine cache
     needed_tickers = ["ETH-USD", "BTC-USD"]
@@ -275,7 +248,6 @@ def wallet_holdings(
 
     live_prices, price_ts = get_latest_prices(needed_tickers)
 
->>>>>>> origin/feat/base-mainnet-b20-o1
     rows: List[Dict[str, Any]] = []
 
     for addr, amount in balances.items():
@@ -284,35 +256,16 @@ def wallet_holdings(
             continue
         symbol = t.get("symbol", "?")
         ticker = t.get("ticker") or underlying_ticker(symbol)
-<<<<<<< HEAD
-        price = float(t.get("nav_price") or 0.0)
-        multiplier = float(t.get("multiplier") or 1.0)
-=======
         # Prefer dynamic cached price from pricing engine, falling back to token nav_price
         price = float(live_prices.get(ticker) or t.get("nav_price") or 0.0)
         multiplier = float(t.get("multiplier") or 1.0)
         shares = round(amount * multiplier, 6)
->>>>>>> origin/feat/base-mainnet-b20-o1
         rows.append(
             {
                 "token": symbol,
                 "ticker": ticker,
                 "address": addr,
                 "tokens": round(amount, 6),
-<<<<<<< HEAD
-                "shares": round(amount * multiplier, 6),
-                "price": price,
-                "value": round(amount * price, 2),
-                "supported": ticker in supported,
-                "nav_updated": t.get("nav_price_updated_at"),
-            }
-        )
-
-    # Check native ETH balance
-    eth_balance = get_native_eth_balance(wallet, rpc_pool)
-    if eth_balance >= 0.0005:  # meaningful dust threshold (~$1.50)
-        eth_price = 3300.0  # reference estimate
-=======
                 "shares": shares,
                 "price": price,
                 "value": round(shares * price, 2),
@@ -325,7 +278,6 @@ def wallet_holdings(
     eth_balance = get_native_eth_balance(wallet, rpc_pool)
     if eth_balance >= 0.0005:  # meaningful dust threshold
         eth_price = float(live_prices.get("ETH-USD") or 1850.0)
->>>>>>> origin/feat/base-mainnet-b20-o1
         rows.append(
             {
                 "token": "ETH",
@@ -336,11 +288,7 @@ def wallet_holdings(
                 "price": eth_price,
                 "value": round(eth_balance * eth_price, 2),
                 "supported": "ETH-USD" in supported,
-<<<<<<< HEAD
-                "nav_updated": None,
-=======
                 "nav_updated": price_ts,
->>>>>>> origin/feat/base-mainnet-b20-o1
             }
         )
 
@@ -374,8 +322,6 @@ def holdings_to_portfolio(
         }
     )
     return df, total, skipped
-<<<<<<< HEAD
-=======
 
 
 ERC8021_MARKER = "80218021802180218021802180218021"
@@ -459,4 +405,3 @@ def decode_erc8021_calldata(calldata_hex: str) -> Dict[str, Any]:
         "is_auren_audit": payload_text.startswith("AUREN_AUDIT_V1|"),
     }
 
->>>>>>> origin/feat/base-mainnet-b20-o1

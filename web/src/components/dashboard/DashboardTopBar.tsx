@@ -7,13 +7,9 @@ import {
   ChevronDown,
   Layers3,
   Plus,
-<<<<<<< HEAD
-  Wallet,
-=======
   Share2,
   Wallet,
   Zap,
->>>>>>> origin/feat/base-mainnet-b20-o1
 } from "lucide-react";
 import { PRESETS } from "@/lib/presets";
 import { cn } from "@/lib/cn";
@@ -29,11 +25,8 @@ interface DashboardTopBarProps {
   onNewPortfolio: () => void;
   onOpenWallet: () => void;
   onOpenBuilder: () => void;
-<<<<<<< HEAD
-=======
   onOpenAttest?: () => void;
   onOpenShare?: () => void;
->>>>>>> origin/feat/base-mainnet-b20-o1
   onApplyPreset: (weights: Record<string, number>, name: string) => void;
 }
 
@@ -53,11 +46,8 @@ export function DashboardTopBar({
   onNewPortfolio,
   onOpenWallet,
   onOpenBuilder,
-<<<<<<< HEAD
-=======
   onOpenAttest,
   onOpenShare,
->>>>>>> origin/feat/base-mainnet-b20-o1
   onApplyPreset,
 }: DashboardTopBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -106,17 +96,10 @@ export function DashboardTopBar({
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-secondary/95 backdrop-blur-md">
-<<<<<<< HEAD
-      <div className="flex h-14 items-center justify-between gap-4 px-4 sm:px-6">
-        {/* Left: Active Portfolio Indicator */}
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="relative" ref={menuRef}>
-=======
       <div className="flex h-14 items-center justify-between gap-3 px-3 sm:px-6">
         {/* Left: Active Portfolio Indicator & Engine Status */}
         <div className="flex min-w-0 shrink items-center gap-2.5">
           <div className="relative shrink-0" ref={menuRef}>
->>>>>>> origin/feat/base-mainnet-b20-o1
             <button
               ref={triggerRef}
               type="button"
@@ -126,11 +109,7 @@ export function DashboardTopBar({
               className="flex items-center gap-2 rounded-lg border border-line bg-elevated px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-gold/40"
             >
               <Layers3 className="h-3.5 w-3.5 text-gold shrink-0" />
-<<<<<<< HEAD
-              <span className="max-w-[160px] truncate sm:max-w-[240px]">
-=======
               <span className="max-w-[130px] truncate sm:max-w-[200px] md:max-w-[240px]">
->>>>>>> origin/feat/base-mainnet-b20-o1
                 {portfolioName}
               </span>
               <ChevronDown className="h-3 w-3 text-muted shrink-0" />
@@ -139,11 +118,7 @@ export function DashboardTopBar({
             {menuOpen && (
               <div
                 role="menu"
-<<<<<<< HEAD
-                className="absolute left-0 top-full mt-1.5 w-72 rounded-lg border border-line bg-secondary p-1.5 shadow-xl"
-=======
                 className="absolute left-0 top-full mt-1.5 w-72 rounded-lg border border-line bg-secondary p-1.5 shadow-xl z-50"
->>>>>>> origin/feat/base-mainnet-b20-o1
               >
                 <div className="px-2.5 py-1.5 text-[0.65rem] font-mono font-semibold uppercase tracking-wider text-muted border-b border-line mb-1">
                   Institutional Benchmark Portfolios
@@ -169,19 +144,11 @@ export function DashboardTopBar({
             )}
           </div>
 
-<<<<<<< HEAD
-          {/* Engine Status Badge */}
-          <div className="hidden sm:flex items-center gap-1.5 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[0.65rem]">
-            <span
-              className={cn(
-                "h-1.5 w-1.5 rounded-full",
-=======
           {/* Engine Status Badge - hide on small/medium screens to prevent pushing buttons */}
           <div className="hidden 2xl:flex items-center gap-1.5 shrink-0 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[0.65rem] whitespace-nowrap">
             <span
               className={cn(
                 "h-1.5 w-1.5 rounded-full shrink-0",
->>>>>>> origin/feat/base-mainnet-b20-o1
                 dataStatus === "live" && "bg-positive",
                 dataStatus === "reference" && "bg-muted",
                 dataStatus === "stale" && "bg-negative"
@@ -191,26 +158,12 @@ export function DashboardTopBar({
           </div>
 
           {loading && (
-<<<<<<< HEAD
-            <span className="flex items-center gap-1.5 font-mono text-[0.65rem] text-gold animate-pulse">
-=======
             <span className="hidden xl:flex items-center gap-1.5 font-mono text-[0.65rem] text-gold animate-pulse whitespace-nowrap shrink-0">
->>>>>>> origin/feat/base-mainnet-b20-o1
               Computing risk matrix...
             </span>
           )}
         </div>
 
-<<<<<<< HEAD
-        {/* Right Action Tools */}
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onOpenBuilder}
-            className="flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:border-gold/40"
-          >
-            <Plus className="h-3.5 w-3.5 text-gold" />
-=======
         {/* Right Action Tools - flex with shrink-0 so it never overlaps left items */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {onOpenAttest && (
@@ -241,43 +194,27 @@ export function DashboardTopBar({
             className="flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-elevated px-2.5 sm:px-3 text-xs font-medium text-primary transition-all hover:border-gold/40 hover:bg-[#1f242c]"
           >
             <Plus className="h-3.5 w-3.5 text-gold shrink-0" />
->>>>>>> origin/feat/base-mainnet-b20-o1
             <span className="hidden sm:inline">Custom Portfolio</span>
           </button>
 
           <button
             type="button"
             onClick={onOpenWallet}
-<<<<<<< HEAD
-            className="flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:border-gold/40"
-          >
-            <Wallet className="h-3.5 w-3.5 text-gold" />
-            <span className="hidden sm:inline">
-=======
             className="flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-elevated px-2.5 sm:px-3 text-xs font-medium text-primary transition-all hover:border-gold/40 hover:bg-[#1f242c]"
           >
             <Wallet className="h-3.5 w-3.5 text-gold shrink-0" />
             <span className="hidden sm:inline font-mono">
->>>>>>> origin/feat/base-mainnet-b20-o1
               {walletAddress ? `${walletAddress.slice(0, 6)}...${walletAddress.slice(-4)}` : "Connect Wallet"}
             </span>
           </button>
 
           <Link
             href="/"
-<<<<<<< HEAD
-            className="hidden lg:flex items-center gap-1 rounded-lg border border-line px-2.5 py-1.5 text-xs text-muted transition-colors hover:text-primary hover:border-gold/40"
-            title="Return to site"
-          >
-            <span className="text-[0.7rem]">Exit</span>
-            <ArrowUpRight className="h-3 w-3" />
-=======
             className="hidden xl:flex h-8 items-center gap-1 whitespace-nowrap rounded-lg border border-line px-2.5 text-xs text-muted transition-all hover:text-primary hover:border-gold/40"
             title="Return to site"
           >
             <span className="text-[0.7rem]">Exit</span>
             <ArrowUpRight className="h-3 w-3 shrink-0" />
->>>>>>> origin/feat/base-mainnet-b20-o1
           </Link>
         </div>
       </div>

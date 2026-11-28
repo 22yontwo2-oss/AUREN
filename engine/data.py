@@ -37,8 +37,6 @@ def _download(field: str, tickers: list[str], period: str) -> pd.DataFrame | Non
     return None
 
 
-<<<<<<< HEAD
-=======
 # Reference terminal prices & proxy bases for Base ecosystem assets when Yahoo is offline
 _SYNTHETIC_PROXIES: dict[str, tuple[str, float, float]] = {
     "AERO-USD": ("ETH-USD", 1.45, 1.35),
@@ -55,17 +53,11 @@ _SYNTHETIC_PROXIES: dict[str, tuple[str, float, float]] = {
 }
 
 
->>>>>>> origin/feat/base-mainnet-b20-o1
 def _cached(path: pathlib.Path, tickers: list[str]) -> pd.DataFrame:
     try:
         cached = pd.read_csv(path, index_col=0, parse_dates=True)
     except FileNotFoundError:
         return pd.DataFrame()
-<<<<<<< HEAD
-    return cached[[t for t in tickers if t in cached.columns]]
-
-
-=======
 
     is_vol = path == VOL_CACHE
     for t in tickers:
@@ -109,7 +101,6 @@ def get_latest_prices(tickers: list[str]) -> tuple[dict[str, float], str | None]
     return prices, ts
 
 
->>>>>>> origin/feat/base-mainnet-b20-o1
 def _load(field: str, tickers: list[str], period: str,
           cache_path: pathlib.Path) -> pd.DataFrame:
     tickers = list(dict.fromkeys(tickers))

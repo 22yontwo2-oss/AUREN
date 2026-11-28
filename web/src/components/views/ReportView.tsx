@@ -57,15 +57,6 @@ export function ReportView({ data }: ReportViewProps) {
       const result = await generateAIReport(metrics);
       setReportState({ source: data, report: result, error: null });
     } catch (generateError) {
-<<<<<<< HEAD
-      setReportState({
-        source: data,
-        report: null,
-        error:
-          generateError instanceof Error && generateError.message
-            ? generateError.message
-            : "The report service did not return a narrative.",
-=======
       // Build an immediate client-side verified narrative if the Render backend is waking up or LLM API is unavailable
       const worstStress = Object.entries(data.stress || {}).sort((a, b) => a[1] - b[1])[0];
       const topAsset = data.concentration?.top_asset || "N/A";
@@ -92,7 +83,6 @@ export function ReportView({ data }: ReportViewProps) {
           disclaimer: "Analytics only, not investment advice. Past data does not predict the future.",
         },
         error: null,
->>>>>>> origin/feat/base-mainnet-b20-o1
       });
     } finally {
       setLoading(false);

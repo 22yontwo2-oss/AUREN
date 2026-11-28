@@ -48,29 +48,6 @@ def ai_report(metrics: dict, base_url: str, api_key: str, model: str,
         headers["Authorization"] = f"Bearer {api_key}"
     
     clean_metrics = _sanitize_for_report(metrics)
-<<<<<<< HEAD
-    user = SYSTEM + "\n\nPortfolio metrics JSON:\n" + json.dumps(clean_metrics, default=str)
-    reasoning = "gpt-oss" in (model or "") or "groq.com" in (base_url or "")
-    payload = {
-        "model": model,
-        "messages": [{"role": "user", "content": user}],
-    }
-    if reasoning:
-        # gpt-oss spends tokens on thinking; max_tokens can leave content empty
-        payload["max_completion_tokens"] = 4096
-        payload["include_reasoning"] = False
-        payload["temperature"] = 0.6
-    else:
-        payload["temperature"] = 0.2
-        payload["max_tokens"] = 1500
-        payload["messages"] = [
-            {"role": "system", "content": SYSTEM},
-            {"role": "user", "content": json.dumps(clean_metrics, default=str)},
-        ]
-    effort = setting("LLM_REASONING_EFFORT")
-    if effort:
-        payload["reasoning_effort"] = effort
-=======
     is_groq = "groq.com" in (base_url or "")
     is_gpt_oss = "gpt-oss" in (model or "")
 
@@ -95,13 +72,10 @@ def ai_report(metrics: dict, base_url: str, api_key: str, model: str,
         effort = setting("LLM_REASONING_EFFORT") or "low"
         payload["reasoning_effort"] = effort
 
->>>>>>> origin/feat/base-mainnet-b20-o1
     r = requests.post(base_url.rstrip("/") + "/chat/completions",
                       json=payload, headers=headers, timeout=timeout)
     if not r.ok:
         detail = r.text.strip()[:400]
-<<<<<<< HEAD
-=======
         # If the specific model or parameter failed on Groq, fallback cleanly to llama-3.3-70b-versatile
         if is_groq and payload.get("model") != "llama-3.3-70b-versatile":
             fallback_payload = {
@@ -117,7 +91,6 @@ def ai_report(metrics: dict, base_url: str, api_key: str, model: str,
                 text = clean_output(msg.get("content") or "")
                 if text:
                     return text
->>>>>>> origin/feat/base-mainnet-b20-o1
         raise RuntimeError(f"LLM HTTP {r.status_code}: {detail or r.reason}")
     msg = r.json()["choices"][0]["message"]
     text = clean_output(msg.get("content") or "")

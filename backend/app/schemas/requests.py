@@ -59,8 +59,6 @@ class WalletRequest(BaseModel):
         default=None,
         description="Optional Base RPC node URL. Defaults to public Base RPC or BASE_RPC_URL environment variable.",
     )
-<<<<<<< HEAD
-=======
 
 
 class AttestEncodeRequest(BaseModel):
@@ -99,5 +97,3 @@ class RebalanceRequest(BaseModel):
         description="Base Builder Code (bc_...) for ERC-8021 calldata attribution",
     )
 
-
->>>>>>> origin/feat/base-mainnet-b20-o1

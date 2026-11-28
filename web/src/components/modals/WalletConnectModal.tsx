@@ -9,17 +9,11 @@ import {
   Loader2,
   LogOut,
   Shield,
-<<<<<<< HEAD
-  Wallet,
-} from "lucide-react";
-import { inspectWallet } from "@/lib/api";
-=======
   Sparkles,
   Wallet,
 } from "lucide-react";
 import { inspectWallet } from "@/lib/api";
 import { BASE_STOCKS_DEMO_PRESET } from "@/lib/presets";
->>>>>>> origin/feat/base-mainnet-b20-o1
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 
@@ -56,14 +50,6 @@ export function WalletConnectModal({
   const [manualAddress, setManualAddress] = useState("");
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-<<<<<<< HEAD
-  const [copied, setCopied] = useState(false);
-
-  const applyInspectedWallet = async (address: string, labelPrefix: string) => {
-    try {
-      const response = await inspectWallet(address);
-      if (response.has_holdings && Object.keys(response.portfolio).length > 0) {
-=======
   const [emptyNotice, setEmptyNotice] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -81,7 +67,6 @@ export function WalletConnectModal({
     try {
       const response = await inspectWallet(address);
       if (response.has_holdings && Object.keys(response.portfolio || {}).length > 0) {
->>>>>>> origin/feat/base-mainnet-b20-o1
         onSelectPortfolio(
           response.portfolio,
           `${labelPrefix} (${shortAddress(address)})`
@@ -89,14 +74,6 @@ export function WalletConnectModal({
         onClose();
         return;
       }
-<<<<<<< HEAD
-    } catch {
-      // If backend is unreachable or inspect fails, still connect wallet with empty portfolio
-    }
-    // Connect wallet with empty portfolio and prompt user to add stocks
-    onSelectPortfolio({}, `${labelPrefix} (${shortAddress(address)})`);
-    onClose();
-=======
       // Wallet has no supported holdings: connect as empty wallet with zero statistics
       onSelectPortfolio({}, `${labelPrefix} (${shortAddress(address)})`);
       onClose();
@@ -105,7 +82,6 @@ export function WalletConnectModal({
       onSelectPortfolio({}, `${labelPrefix} (${shortAddress(address)})`);
       onClose();
     }
->>>>>>> origin/feat/base-mainnet-b20-o1
   };
 
   const connectBrowser = async () => {
@@ -278,13 +254,6 @@ export function WalletConnectModal({
           </>
         )}
 
-<<<<<<< HEAD
-        {errorMessage && (
-          <p role="alert" className="flex items-start gap-2 border border-negative/30 bg-negative/5 px-4 py-3 text-xs leading-relaxed text-primary">
-            <AlertCircle aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-negative" />
-            {errorMessage}
-          </p>
-=======
         {emptyNotice && (
           <div className="border border-gold/40 bg-gold/[0.06] px-4 py-4 text-xs leading-relaxed">
             <p className="text-primary">{emptyNotice}</p>
@@ -313,7 +282,6 @@ export function WalletConnectModal({
               </Button>
             </div>
           </div>
->>>>>>> origin/feat/base-mainnet-b20-o1
         )}
 
         <div className="flex items-start gap-2 border-l border-positive/50 pl-3 text-xs leading-relaxed text-faint">

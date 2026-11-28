@@ -38,15 +38,11 @@ def normalize_and_validate_weights(weights: Dict[str, float]) -> pd.Series:
     clean_weights: Dict[str, float] = {}
     for k, v in weights.items():
         key = k.strip().upper()
-<<<<<<< HEAD
-        if key in {"ETH", "BTC", "SOL", "DOGE", "AVAX", "LINK", "SUI"}:
-=======
         if key == "WETH":
             key = "ETH-USD"
         elif key == "CBBTC":
             key = "BTC-USD"
         elif key in {"ETH", "BTC", "SOL", "DOGE", "AVAX", "LINK", "SUI", "AERO", "VIRTUAL"}:
->>>>>>> origin/feat/base-mainnet-b20-o1
             key = f"{key}-USD"
         clean_weights[key] = clean_weights.get(key, 0.0) + v
 
@@ -306,8 +302,6 @@ def generate_report_narrative(metrics: dict, model: str, base_url: str, api_key:
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Failed to generate AI report: {str(e)}",
         )
-<<<<<<< HEAD
-=======
 
 
 def compute_o1_rebalance(
@@ -329,4 +323,3 @@ def compute_o1_rebalance(
     )
     return json_safe(plan)
 
->>>>>>> origin/feat/base-mainnet-b20-o1

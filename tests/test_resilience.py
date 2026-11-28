@@ -18,13 +18,10 @@ def test_bundled_token_registry_exists_and_loads():
     symbols = [t["symbol"] for t in tokens]
     assert "NVDAc" in symbols
     assert "AAPLc" in symbols
-<<<<<<< HEAD
-=======
     for t in tokens:
         assert t["contract_address"].lower().startswith("0xb20")
         assert len(t["contract_address"]) == 42
         assert t["decimals"] == 8
->>>>>>> origin/feat/base-mainnet-b20-o1
 
 
 def test_list_tokenized_stocks_fallback_resilience(monkeypatch):
@@ -105,9 +102,6 @@ def test_wallet_with_native_eth_and_cbbtc(monkeypatch):
     assert data["holdings_count"] == 2
     assert "ETH-USD" in data["portfolio"]
     assert "BTC-USD" in data["portfolio"]
-<<<<<<< HEAD
-    assert round(sum(data["portfolio"].values()), 2) == 1.0
-=======
 
 
 def test_b20_multiplier_and_dynamic_pricing(monkeypatch):
@@ -256,4 +250,3 @@ def test_o1_exchange_alpha_tokens_and_deterministic_rebalance():
 
 
 
->>>>>>> origin/feat/base-mainnet-b20-o1

@@ -1,15 +1,9 @@
 "use client";
 
 import { useState } from "react";
-<<<<<<< HEAD
-import { ArrowRight, Loader2, Plus, Trash2, Wallet } from "lucide-react";
-import { inspectWallet } from "@/lib/api";
-import { PRESETS, type PresetPortfolio } from "@/lib/presets";
-=======
 import { ArrowRight, Loader2, Plus, Sparkles, Trash2, Wallet } from "lucide-react";
 import { inspectWallet } from "@/lib/api";
 import { BASE_STOCKS_DEMO_PRESET, PRESETS, type PresetPortfolio } from "@/lib/presets";
->>>>>>> origin/feat/base-mainnet-b20-o1
 import { formatPercent } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/Button";
@@ -52,10 +46,7 @@ export function PortfolioBuilderModal({
   const [address, setAddress] = useState("");
   const [walletLoading, setWalletLoading] = useState(false);
   const [walletError, setWalletError] = useState<string | null>(null);
-<<<<<<< HEAD
-=======
   const [walletEmptyNotice, setWalletEmptyNotice] = useState<string | null>(null);
->>>>>>> origin/feat/base-mainnet-b20-o1
   const [assets, setAssets] = useState<CustomAsset[]>([
     { ticker: "NVDA", weight: 40 },
     { ticker: "MSFT", weight: 30 },
@@ -75,29 +66,11 @@ export function PortfolioBuilderModal({
     const trimmed = address.trim();
     if (!trimmed) {
       setWalletError("Enter a public Base EVM address.");
-<<<<<<< HEAD
-=======
       setWalletEmptyNotice(null);
->>>>>>> origin/feat/base-mainnet-b20-o1
       return;
     }
     setWalletLoading(true);
     setWalletError(null);
-<<<<<<< HEAD
-    try {
-      const response = await inspectWallet(trimmed);
-      const label = `Base Wallet (${trimmed.slice(0, 6)}...${trimmed.slice(-4)})`;
-      if (response.has_holdings && Object.keys(response.portfolio).length > 0) {
-        onApplyPortfolio(response.portfolio, label);
-      } else {
-        onApplyPortfolio({}, label);
-      }
-      onClose();
-    } catch {
-      const label = `Base Wallet (${trimmed.slice(0, 6)}...${trimmed.slice(-4)})`;
-      onApplyPortfolio({}, label);
-      onClose();
-=======
     setWalletEmptyNotice(null);
     try {
       const response = await inspectWallet(trimmed);
@@ -116,7 +89,6 @@ export function PortfolioBuilderModal({
           ? error.message
           : "The wallet service did not respond."
       );
->>>>>>> origin/feat/base-mainnet-b20-o1
     } finally {
       setWalletLoading(false);
     }
@@ -235,12 +207,6 @@ export function PortfolioBuilderModal({
                 </Button>
               </div>
             </div>
-<<<<<<< HEAD
-            {walletError && (
-              <p role="alert" className="border border-negative/30 bg-negative/5 px-4 py-3 text-xs leading-relaxed text-primary">
-                {walletError}
-              </p>
-=======
             {walletEmptyNotice && (
               <div className="border border-gold/40 bg-gold/[0.06] px-4 py-4 text-xs leading-relaxed">
                 <p className="text-primary">{walletEmptyNotice}</p>
@@ -273,7 +239,6 @@ export function PortfolioBuilderModal({
                   </Button>
                 </div>
               </div>
->>>>>>> origin/feat/base-mainnet-b20-o1
             )}
           </div>
         )}

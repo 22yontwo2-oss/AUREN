@@ -19,28 +19,17 @@ export function RiskBadge({
   return (
     <span
       className={cn(
-<<<<<<< HEAD
-        "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 font-mono text-[0.65rem] font-medium uppercase tracking-wider",
-=======
         "inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border px-2.5 py-1 font-mono text-[0.7rem] font-medium uppercase tracking-wider leading-none",
->>>>>>> origin/feat/base-mainnet-b20-o1
         styles[level],
         className
       )}
     >
-<<<<<<< HEAD
-      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
-      {level} Risk
-      {typeof score === "number" && (
-        <span className="tabular font-semibold text-primary ml-0.5">{score}</span>
-=======
       <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current shrink-0" />
       <span>{level} Risk</span>
       {typeof score === "number" && (
         <span className="tabular font-semibold text-primary ml-1 px-1 py-0.5 rounded bg-black/40 text-[0.68rem]">
           {score}
         </span>
->>>>>>> origin/feat/base-mainnet-b20-o1
       )}
     </span>
   );

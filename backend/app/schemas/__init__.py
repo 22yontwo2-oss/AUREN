@@ -3,12 +3,9 @@ from backend.app.schemas.requests import (
     LiquidityRequest,
     AIReportRequest,
     WalletRequest,
-<<<<<<< HEAD
-=======
     AttestEncodeRequest,
     AttestDecodeRequest,
     RebalanceRequest,
->>>>>>> origin/feat/base-mainnet-b20-o1
 )
 
 __all__ = [
@@ -16,10 +13,7 @@ __all__ = [
     "LiquidityRequest",
     "AIReportRequest",
     "WalletRequest",
-<<<<<<< HEAD
-=======
     "AttestEncodeRequest",
     "AttestDecodeRequest",
     "RebalanceRequest",
->>>>>>> origin/feat/base-mainnet-b20-o1
 ]
